@@ -1,0 +1,71 @@
+import type en from '@modules/features-auth/src/translations/en';
+
+const ar: typeof en = {
+  login: 'تسجيل الدخول',
+  username: 'اسم المستخدم',
+  password: 'كلمة المرور',
+  // Phone Number Screen
+  welcome: 'مرحباً',
+  enterPhoneNumber: 'أدخل رقم هاتفك للمتابعة',
+  phoneNumber: 'رقم الهاتف',
+  phoneNumberPlaceholder: '01XXXXXXXXX',
+  phoneNumberRequired: 'رقم الهاتف مطلوب',
+  phoneNumberInvalid: 'يرجى إدخال رقم هاتف مصري صحيح',
+  continue: 'متابعة',
+  // OTP Screen
+  verifyPhoneNumber: 'التحقق من رقم الهاتف',
+  enterOtpCode: 'أدخل الرمز المكون من 6 أرقام المرسل إلى {phoneNumber}',
+  otpCode: 'رمز التحقق',
+  otpPlaceholder: '000000',
+  otpRequired: 'رمز التحقق مطلوب',
+  otpInvalid: 'يرجى إدخال رمز صحيح مكون من 6 أرقام',
+  verify: 'تحقق',
+  didNotReceiveCode: 'لم تستلم الرمز؟',
+  resend: 'إعادة الإرسال',
+  resendIn: 'إعادة الإرسال خلال {seconds} ثانية',
+  // User Type Screen
+  selectUserType: 'اختر نوع المستخدم',
+  selectUserTypeDescription: 'اختر كيف تريد استخدام التطبيق',
+  customer: 'عميل',
+  customerDescription: 'اطلب واستلم الخدمات',
+  driver: 'سائق',
+  driverDescription: 'قدم خدمات التوصيل والنقل',
+  businessOwner: 'صاحب عمل',
+  businessOwnerDescription: 'إدارة عملك وطلباتك',
+  // Register Screen
+  register: 'تسجيل',
+  registerAsCustomer: 'التسجيل كعميل',
+  registerAsDriver: 'التسجيل كسائق',
+  registerAsBusinessOwner: 'التسجيل كصاحب عمل',
+  completeRegistration: 'أكمل تسجيلك',
+  fullName: 'الاسم الكامل',
+  fullNamePlaceholder: 'أدخل اسمك الكامل',
+  nameRequired: 'الاسم مطلوب',
+  nameMinLength: 'يجب أن يكون الاسم على الأقل حرفين',
+  email: 'البريد الإلكتروني',
+  emailPlaceholder: 'أدخل بريدك الإلكتروني (اختياري)',
+  emailInvalid: 'يرجى إدخال بريد إلكتروني صحيح',
+  // Customer Fields
+  address: 'العنوان',
+  addressPlaceholder: 'أدخل عنوانك',
+  addressRequired: 'العنوان مطلوب',
+  // Driver Fields
+  licenseNumber: 'رقم الرخصة',
+  licenseNumberPlaceholder: 'أدخل رقم رخصتك',
+  licenseNumberRequired: 'رقم الرخصة مطلوب',
+  vehicleType: 'نوع المركبة',
+  vehicleTypePlaceholder: 'أدخل نوع مركبتك',
+  vehicleTypeRequired: 'نوع المركبة مطلوب',
+  // Business Owner Fields
+  businessName: 'اسم العمل',
+  businessNamePlaceholder: 'أدخل اسم عملك',
+  businessNameRequired: 'اسم العمل مطلوب',
+  businessType: 'نوع العمل',
+  businessTypePlaceholder: 'أدخل نوع عملك',
+  businessTypeRequired: 'نوع العمل مطلوب',
+  taxId: 'الرقم الضريبي',
+  taxIdPlaceholder: 'أدخل الرقم الضريبي',
+  taxIdRequired: 'الرقم الضريبي مطلوب',
+};
+
+export default ar;
