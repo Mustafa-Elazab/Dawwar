@@ -1,4 +1,4 @@
-import { Button } from '@eslam-elmeniawy/react-native-common-components';
+import { Button } from 'react-native-paper';
 import { TranslationNamespaces } from '@modules/localization';
 import * as React from 'react';
 import { useFormContext } from 'react-hook-form';
@@ -21,10 +21,12 @@ export default React.memo(() => {
     <ActivityIndicator style={styles.loadingIndicator} />
   ) : (
     <Button
-      text={translate('continue')}
+      mode="contained"
       style={styles.continueButton}
       onPress={handleSubmit(onContinuePress)}
-    />
+    >
+      {translate('continue')}
+    </Button>
   );
   // #endregion
 });

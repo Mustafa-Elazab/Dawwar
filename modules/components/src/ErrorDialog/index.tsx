@@ -1,4 +1,4 @@
-import { AlertDialog } from '@eslam-elmeniawy/react-native-common-components';
+import { Dialog, Portal, Button, Text } from 'react-native-paper';
 import { TranslationNamespaces } from '@modules/localization';
 import { useAppDispatch, useAppSelector, DialogsStore } from '@modules/store';
 import { removeUserDataLogout } from '@modules/utils';
@@ -29,16 +29,19 @@ export default React.memo(() => {
   };
 
   return (
-    <AlertDialog
-      title={errorDialogTitle}
-      message={errorDialogMessage}
-      dialogProps={{
-        visible: Boolean(errorDialogMessage),
-        onDismiss: onDismiss,
-      }}
-      actions={[
-        { action: translate('ok'), actionProps: { onPress: onDismiss } },
-      ]}
-    />
+    <Portal>
+      <Dialog
+        visible={Boolean(errorDialogMessage)}
+        onDismiss={onDismiss}
+      >
+        <Dialog.Title>{errorDialogTitle}</Dialog.Title>
+        <Dialog.Content>
+          <Text variant="bodyMedium">{errorDialogMessage}</Text>
+        </Dialog.Content>
+        <Dialog.Actions>
+          <Button onPress={onDismiss}>{translate('ok')}</Button>
+        </Dialog.Actions>
+      </Dialog>
+    </Portal>
   );
 });

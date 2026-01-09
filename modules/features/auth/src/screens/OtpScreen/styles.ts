@@ -42,5 +42,22 @@ export default StyleSheet.create({
     marginTop: 8,
     opacity: 0.5,
   },
+  otpContainer: {
+    marginVertical: 24,
+  },
+  otpInputsRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 12,
+  },
+  otpInput: {
+    width: 48,
+    height: 56,
+    borderWidth: 2,
+    borderRadius: 8,
+    fontSize: 24,
+    fontWeight: '600',
+  },
 });
 

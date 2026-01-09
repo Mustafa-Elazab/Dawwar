@@ -8,7 +8,7 @@ export default React.memo(() => {
   const { t: translate } = useTranslation(TranslationNamespaces.AUTH);
 
   return (
-    <HookFormTextInput<FormValues>
+    <HookFormTextInput
       name="name"
       rules={{
         required: translate('nameRequired'),
@@ -25,4 +25,5 @@ export default React.memo(() => {
     />
   );
 });
+
 

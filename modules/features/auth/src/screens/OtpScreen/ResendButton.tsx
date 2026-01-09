@@ -1,4 +1,4 @@
-import { Button, Text } from '@eslam-elmeniawy/react-native-common-components';
+import { Button, Text } from 'react-native-paper';
 import { TranslationNamespaces } from '@modules/localization';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -23,11 +23,12 @@ export default React.memo(() => {
           </Text>
           {canResend ? (
             <Button
-              text={translate('resend')}
               mode="text"
               onPress={onResendPress}
               style={styles.resendButton}
-            />
+            >
+              {translate('resend')}
+            </Button>
           ) : (
             <Text variant="bodyMedium" style={styles.cooldownText}>
               {translate('resendIn', { seconds: resendCooldown })}

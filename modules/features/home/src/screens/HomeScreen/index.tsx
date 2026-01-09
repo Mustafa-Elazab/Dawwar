@@ -1,4 +1,4 @@
-import { Text } from '@eslam-elmeniawy/react-native-common-components';
+import { Text } from 'react-native-paper';
 import { Screen, ScrollContainer } from '@modules/components';
 import { useGetUserDetailsApi } from '@modules/features-profile';
 import { useFocusNotifyOnChangeProps, useRefreshOnFocus } from '@modules/utils';

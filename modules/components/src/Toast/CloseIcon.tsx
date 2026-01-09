@@ -1,4 +1,4 @@
-import { ResponsiveDimensions } from '@eslam-elmeniawy/react-native-common-components';
+import { ResponsiveDimensions } from '@modules/utils';
 import { useAppTheme } from '@modules/theme';
 import { MaterialDesignIcons } from '@react-native-vector-icons/material-design-icons';
 import * as React from 'react';

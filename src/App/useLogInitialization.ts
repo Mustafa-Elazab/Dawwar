@@ -1,9 +1,9 @@
-import { configureLog } from '@eslam-elmeniawy/react-native-common-components';
 import * as React from 'react';
 import { default as Config } from 'react-native-config';
 import { getApplicationName } from 'react-native-device-info';
 import { startNetworkLogging } from 'react-native-network-logger';
 import Shake from 'react-native-shake';
+import Reactotron from 'reactotron-react-native';
 import mmkvPlugin from 'reactotron-react-native-mmkv';
 import {
   QueryClientManager,
@@ -43,20 +43,49 @@ export const useLogInitialization = () => {
     const queryClientManager = new QueryClientManager({ queryClient });
     const pluginCreators = createPlugins(queryClientManager);
 
-    configureLog?.({
-      appName: appName,
-      firebaseLogLevels:
-        Config.ENABLE_FIREBASE_LOG === 'true'
-          ? ['LOG', 'WARN', 'ERROR']
-          : undefined,
-      isLocalLogEnable: isLocalLogEnable,
-      pluginCreators,
-      clientOptions: {
-        onDisconnect: () => {
+    // Configure Reactotron if local logging is enabled
+    if (isLocalLogEnable) {
+      let configuredReactotron = Reactotron.configure({ name: appName }).useReactNative({
+        asyncStorage: false, // We're using MMKV plugin instead
+      });
+
+      // Apply all plugins
+      pluginCreators.forEach(plugin => {
+        configuredReactotron = configuredReactotron.use(plugin);
+      });
+
+      configuredReactotron.connect();
+
+      // Set up disconnect handler
+      Reactotron.onCustomCommand({
+        command: 'disconnect',
+        handler: () => {
           queryClientManager.unsubscribe();
         },
-      },
-    });
+      });
+    }
+
+    // Set up Firebase logging if enabled
+    if (Config.ENABLE_FIREBASE_LOG === 'true' && isLocalLogEnable) {
+      const originalLog = console.log;
+      const originalWarn = console.warn;
+      const originalError = console.error;
+
+      console.log = (...args: unknown[]) => {
+        originalLog(...args);
+        Reactotron.log?.(...args);
+      };
+
+      console.warn = (...args: unknown[]) => {
+        originalWarn(...args);
+        Reactotron.warn?.(...args);
+      };
+
+      console.error = (...args: unknown[]) => {
+        originalError(...args);
+        Reactotron.error?.(...args);
+      };
+    }
 
     if (isLocalLogEnable) {
       startNetworkLogging({ ignoredPatterns: [/^HEAD /] });
@@ -68,6 +97,9 @@ export const useLogInitialization = () => {
 
     return () => {
       shakeSubscription?.remove();
+      if (isLocalLogEnable) {
+        queryClientManager.unsubscribe();
+      }
     };
   }, []);
 };

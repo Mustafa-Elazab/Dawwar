@@ -1,0 +1,10 @@
+{
+  "name": "@modules/features-driver",
+  "version": "0.0.0",
+  "description": "Driver Feature Module",
+  "main": "src/index",
+  "author": "",
+  "license": "UNLICENSED"
+}
+
+

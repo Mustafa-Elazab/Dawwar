@@ -1,4 +1,4 @@
-import { getStatusBarHeight } from '@eslam-elmeniawy/react-native-common-components';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAppTheme } from '@modules/theme';
 import * as React from 'react';
 import { I18nManager, StyleSheet } from 'react-native';
@@ -17,6 +17,7 @@ import type { ToastConfigParams } from 'toastify-react-native/utils/interfaces';
 
 export default React.memo(() => {
   const theme = useAppTheme();
+  const insets = useSafeAreaInsets();
 
   const renderSuccessToast = (props: ToastConfigParams) => (
     <SuccessToast {...props} />
@@ -40,7 +41,7 @@ export default React.memo(() => {
       style={StyleSheet.compose(styles.container, {
         backgroundColor: theme.colors.surface,
       })}
-      topOffset={getStatusBarHeight()}
+      topOffset={insets.top}
       textColor={theme.colors.onSurface}
       closeIcon={<CloseIcon />}
       icons={{

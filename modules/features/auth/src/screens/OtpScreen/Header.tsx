@@ -1,4 +1,4 @@
-import { Text } from '@eslam-elmeniawy/react-native-common-components';
+import { Text } from 'react-native-paper';
 import { TranslationNamespaces } from '@modules/localization';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';

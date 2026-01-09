@@ -1,4 +1,4 @@
-import { TextInput } from '@eslam-elmeniawy/react-native-common-components';
+import { TextInput } from 'react-native-paper';
 import * as React from 'react';
 import { Controller, useFormContext, type FieldValues } from 'react-hook-form';
 import type { Props } from './types';
@@ -6,10 +6,6 @@ import type { Props } from './types';
 function HookFormTextInput<T extends FieldValues>(props: Readonly<Props<T>>) {
   // #region Variables
   const { name, rules, textInputProps } = props;
-  const { errorProps, ...restTextInputProps } = textInputProps ?? {};
-
-  const { errorMessage: errorPropsErrorMessage, ...restErrorProps } =
-    errorProps ?? {};
   // #endregion
 
   // #region Form
@@ -18,7 +14,7 @@ function HookFormTextInput<T extends FieldValues>(props: Readonly<Props<T>>) {
     formState: { errors },
   } = useFormContext<T>();
 
-  const errorMessage = errorPropsErrorMessage ?? errors[name]?.message;
+  const errorMessage = errors[name]?.message;
   // #endregion
 
   // #region UI
@@ -29,17 +25,16 @@ function HookFormTextInput<T extends FieldValues>(props: Readonly<Props<T>>) {
       rules={rules}
       render={({ field: { onChange, onBlur, value } }) => (
         <TextInput
-          errorProps={{
-            errorMessage:
-              errorMessage && typeof errorMessage === 'string'
-                ? errorMessage
-                : undefined,
-            ...restErrorProps,
-          }}
+          error={Boolean(errorMessage)}
+          helperText={
+            errorMessage && typeof errorMessage === 'string'
+              ? errorMessage
+              : undefined
+          }
           onBlur={onBlur}
           onChangeText={onChange}
           value={value}
-          {...restTextInputProps}
+          {...textInputProps}
         />
       )}
     />

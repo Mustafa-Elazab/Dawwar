@@ -3,98 +3,106 @@ export default {
   transparent: 'transparent',
 
   // Theme colors.
-  // TODO: Edit theme colors to match app theme.
-  // Base seed color for the theme.
-  seed: '#6750A4',
+  // Grocery App - Big Cart Design Theme
+  // Base seed color for the theme (Green for fresh grocery feel).
+  seed: '#2E7D32',
 
   // Light theme colors.
   themeLight: {
-    primary: '#6750A4',
+    primary: '#2E7D32', // Green - primary grocery color
     onPrimary: '#FFFFFF',
-    primaryContainer: '#EADDFF',
-    onPrimaryContainer: '#21005D',
-    secondary: '#625B71',
+    primaryContainer: '#C8E6C9', // Light green container
+    onPrimaryContainer: '#1B5E20',
+    secondary: '#FF6F00', // Orange accent for deals/promotions
     onSecondary: '#FFFFFF',
-    secondaryContainer: '#E8DEF8',
-    onSecondaryContainer: '#1D192B',
-    tertiary: '#7D5260',
+    secondaryContainer: '#FFE0B2',
+    onSecondaryContainer: '#E65100',
+    tertiary: '#1976D2', // Blue for info/actions
     onTertiary: '#FFFFFF',
-    tertiaryContainer: '#FFD8E4',
-    onTertiaryContainer: '#31111D',
-    error: '#B3261E',
+    tertiaryContainer: '#BBDEFB',
+    onTertiaryContainer: '#0D47A1',
+    error: '#D32F2F',
     onError: '#FFFFFF',
-    errorContainer: '#F9DEDC',
-    onErrorContainer: '#410E0B',
-    background: '#FFFBFE',
-    onBackground: '#1C1B1F',
-    surface: '#FFFBFE',
-    onSurface: '#1C1B1F',
-    surfaceVariant: '#E7E0EC',
-    onSurfaceVariant: '#49454F',
-    outline: '#79747E',
-    outlineVariant: '#CAC4D0',
+    errorContainer: '#FFCDD2',
+    onErrorContainer: '#B71C1C',
+    background: '#F5F5F5', // Light gray background
+    onBackground: '#212121',
+    surface: '#FFFFFF',
+    onSurface: '#212121',
+    surfaceVariant: '#F1F8E9', // Very light green tint
+    onSurfaceVariant: '#424242',
+    outline: '#BDBDBD',
+    outlineVariant: '#E0E0E0',
     shadow: '#000000',
     scrim: '#000000',
-    inverseSurface: '#313033',
-    inverseOnSurface: '#F4EFF4',
-    inversePrimary: '#D0BCFF',
+    inverseSurface: '#212121',
+    inverseOnSurface: '#FFFFFF',
+    inversePrimary: '#81C784',
     elevation: {
       level0: 'transparent',
-      level1: 'rgb(247, 242, 250)',
-      level2: 'rgb(243, 237, 248)',
-      level3: 'rgb(238, 232, 245)',
-      level4: 'rgb(237, 231, 244)',
-      level5: 'rgb(234, 227, 242)',
+      level1: 'rgb(250, 250, 250)',
+      level2: 'rgb(245, 245, 245)',
+      level3: 'rgb(240, 240, 240)',
+      level4: 'rgb(235, 235, 235)',
+      level5: 'rgb(230, 230, 230)',
     },
-    surfaceDisabled: 'rgba(28, 27, 31, 0.12)',
-    onSurfaceDisabled: 'rgba(28, 27, 31, 0.38)',
-    backdrop: 'rgba(50, 47, 56, 0.4)',
+    surfaceDisabled: 'rgba(33, 33, 33, 0.12)',
+    onSurfaceDisabled: 'rgba(33, 33, 33, 0.38)',
+    backdrop: 'rgba(0, 0, 0, 0.5)',
   },
 
   // Dark theme colors.
   themeDark: {
-    primary: '#D0BCFF',
-    onPrimary: '#381E72',
-    primaryContainer: '#4F378B',
-    onPrimaryContainer: '#EADDFF',
-    secondary: '#CCC2DC',
-    onSecondary: '#332D41',
-    secondaryContainer: '#4A4458',
-    onSecondaryContainer: '#E8DEF8',
-    tertiary: '#EFB8C8',
-    onTertiary: '#492532',
-    tertiaryContainer: '#633B48',
-    onTertiaryContainer: '#FFD8E4',
-    error: '#F2B8B5',
-    onError: '#601410',
-    errorContainer: '#8C1D18',
-    onErrorContainer: '#F9DEDC',
-    background: '#1C1B1F',
-    onBackground: '#E6E1E5',
-    surface: '#1C1B1F',
-    onSurface: '#E6E1E5',
-    surfaceVariant: '#49454F',
-    onSurfaceVariant: '#CAC4D0',
-    outline: '#938F99',
-    outlineVariant: '#49454F',
+    primary: '#81C784', // Light green for dark mode
+    onPrimary: '#1B5E20',
+    primaryContainer: '#2E7D32',
+    onPrimaryContainer: '#C8E6C9',
+    secondary: '#FFB74D', // Light orange
+    onSecondary: '#E65100',
+    secondaryContainer: '#FF6F00',
+    onSecondaryContainer: '#FFE0B2',
+    tertiary: '#64B5F6', // Light blue
+    onTertiary: '#0D47A1',
+    tertiaryContainer: '#1976D2',
+    onTertiaryContainer: '#BBDEFB',
+    error: '#EF5350',
+    onError: '#B71C1C',
+    errorContainer: '#D32F2F',
+    onErrorContainer: '#FFCDD2',
+    background: '#121212',
+    onBackground: '#E0E0E0',
+    surface: '#1E1E1E',
+    onSurface: '#E0E0E0',
+    surfaceVariant: '#2C2C2C',
+    onSurfaceVariant: '#BDBDBD',
+    outline: '#616161',
+    outlineVariant: '#424242',
     shadow: '#000000',
     scrim: '#000000',
-    inverseSurface: '#E6E1E5',
-    inverseOnSurface: '#313033',
-    inversePrimary: '#6750A4',
+    inverseSurface: '#E0E0E0',
+    inverseOnSurface: '#121212',
+    inversePrimary: '#2E7D32',
     elevation: {
       level0: 'transparent',
-      level1: 'rgb(37, 35, 41)',
-      level2: 'rgb(42, 40, 48)',
-      level3: 'rgb(48, 45, 55)',
-      level4: 'rgb(50, 46, 57)',
-      level5: 'rgb(53, 50, 62)',
+      level1: 'rgb(30, 30, 30)',
+      level2: 'rgb(35, 35, 35)',
+      level3: 'rgb(40, 40, 40)',
+      level4: 'rgb(42, 42, 42)',
+      level5: 'rgb(45, 45, 45)',
     },
-    surfaceDisabled: 'rgba(230, 225, 229, 0.12)',
-    onSurfaceDisabled: 'rgba(230, 225, 229, 0.38)',
-    backdrop: 'rgba(50, 47, 56, 0.4)',
+    surfaceDisabled: 'rgba(224, 224, 224, 0.12)',
+    onSurfaceDisabled: 'rgba(224, 224, 224, 0.38)',
+    backdrop: 'rgba(0, 0, 0, 0.7)',
   },
 
-  // App colors.
-  // TODO: Add app colors here.
+  // App colors - Grocery App specific colors.
+  grocery: {
+    fresh: '#4CAF50', // Fresh produce green
+    discount: '#FF5722', // Discount/Deal red-orange
+    organic: '#8BC34A', // Organic badge green
+    rating: '#FFC107', // Star rating yellow
+    delivery: '#2196F3', // Delivery info blue
+    favorite: '#E91E63', // Favorite heart pink
+    cart: '#FF9800', // Cart badge orange
+  },
 };

@@ -1,0 +1,10 @@
+{
+  "name": "@modules/features-business",
+  "version": "0.0.0",
+  "description": "Business Owner Feature Module",
+  "main": "src/index",
+  "author": "",
+  "license": "UNLICENSED"
+}
+
+

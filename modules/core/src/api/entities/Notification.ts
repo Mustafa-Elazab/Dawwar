@@ -1,9 +1,7 @@
-import type { FlatListItem } from '@eslam-elmeniawy/react-native-common-components';
-
-type Notification = FlatListItem<{
+type Notification = {
   id?: number | string;
   title?: string;
   message?: string;
-}>;
+};
 
 export default Notification;

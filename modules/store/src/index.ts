@@ -5,11 +5,20 @@ import { default as Config } from 'react-native-config';
 import { default as logger } from 'redux-logger';
 import * as DialogsStore from './dialogs';
 import * as NetworkStateStore from './networkState';
+import { cartReducer, orderReducer, favoritesReducer, addressesReducer } from '@modules/features-customer';
+import { driverReducer } from '@modules/features-driver';
+import { businessReducer } from '@modules/features-business';
 
 export const store = configureStore({
   reducer: {
     auth: authReducer,
     user: UserStore.default,
+    cart: cartReducer,
+    order: orderReducer,
+    favorites: favoritesReducer,
+    addresses: addressesReducer,
+    driver: driverReducer,
+    business: businessReducer,
     dialogs: DialogsStore.default,
     networkState: NetworkStateStore.default,
   },

@@ -1,4 +1,4 @@
-import { Text, Button } from '@eslam-elmeniawy/react-native-common-components';
+import { Text, Button } from 'react-native-paper';
 import { translate } from '@modules/localization';
 import { useAppTheme } from '@modules/theme';
 import * as React from 'react';
@@ -20,8 +20,7 @@ export default React.memo(() => {
     <SafeAreaProvider>
       <Screen style={styles.container}>
         <Text
-          type="bold"
-          size={18}
+          variant="headlineSmall"
           style={StyleSheet.flatten([
             { color: theme.colors.onBackground },
             styles.text,
@@ -40,19 +39,15 @@ export default React.memo(() => {
           {translate('errorFallbackMessage')}
         </Text>
         <Button
-          text={translate('restartApp')}
+          mode="contained"
           onPress={() => RNRestart.Restart()}
-          style={StyleSheet.compose(
-            { backgroundColor: theme.colors.primary },
-            styles.btn,
-          )}
-          textProps={{
-            style: StyleSheet.compose(
-              { color: theme.colors.onPrimary },
-              styles.btnTxt,
-            ),
-          }}
-        />
+          buttonColor={theme.colors.primary}
+          textColor={theme.colors.onPrimary}
+          style={StyleSheet.compose(styles.btn)}
+          labelStyle={styles.btnTxt}
+        >
+          {translate('restartApp')}
+        </Button>
       </Screen>
     </SafeAreaProvider>
   );

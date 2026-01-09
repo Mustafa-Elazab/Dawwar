@@ -66,6 +66,18 @@ const ar: typeof en = {
   taxId: 'الرقم الضريبي',
   taxIdPlaceholder: 'أدخل الرقم الضريبي',
   taxIdRequired: 'الرقم الضريبي مطلوب',
+  // Toast Messages
+  otpVerified: 'تم التحقق من الرمز',
+  otpVerifiedSuccess: 'تم التحقق من رقم هاتفك بنجاح',
+  otpVerificationFailed: 'فشل التحقق من الرمز',
+  otpVerificationError: 'حدث خطأ أثناء التحقق من الرمز',
+  registrationSuccessful: 'تم التسجيل بنجاح',
+  welcomeMessage: 'مرحباً! تم تسجيلك بنجاح',
+  registrationFailed: 'فشل التسجيل',
+  registrationError: 'حدث خطأ أثناء التسجيل',
+  phoneNumberNotFound: 'رقم الهاتف غير موجود',
+  phoneNumberOrUserTypeMissing: 'رقم الهاتف أو نوع المستخدم مفقود',
+  error: 'خطأ',
 };
 
 export default ar;

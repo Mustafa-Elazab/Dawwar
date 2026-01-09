@@ -9,7 +9,7 @@ export default React.memo(() => {
 
   return (
     <>
-      <HookFormTextInput<FormValues>
+      <HookFormTextInput
         name="businessName"
         rules={{
           required: translate('businessNameRequired'),
@@ -19,7 +19,7 @@ export default React.memo(() => {
           placeholder: translate('businessNamePlaceholder'),
         }}
       />
-      <HookFormTextInput<FormValues>
+      <HookFormTextInput
         name="businessType"
         rules={{
           required: translate('businessTypeRequired'),
@@ -29,7 +29,7 @@ export default React.memo(() => {
           placeholder: translate('businessTypePlaceholder'),
         }}
       />
-      <HookFormTextInput<FormValues>
+      <HookFormTextInput
         name="taxId"
         rules={{
           required: translate('taxIdRequired'),
@@ -43,4 +43,5 @@ export default React.memo(() => {
     </>
   );
 });
+
 

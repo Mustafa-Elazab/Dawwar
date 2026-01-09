@@ -1,10 +1,9 @@
-import { ScrollView } from '@eslam-elmeniawy/react-native-common-components';
 import * as React from 'react';
-import { StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
+import type { ScrollViewProps as RNScrollViewProps } from 'react-native';
 import styles from './styles';
-import type { ScrollViewProps } from '@eslam-elmeniawy/react-native-common-components';
 
-export default React.memo((props: ScrollViewProps) => {
+export default React.memo((props: RNScrollViewProps) => {
   const { contentContainerStyle, children, ...restProps } = props;
 
   return (

@@ -1,14 +1,14 @@
 import { createSlice } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
-import type { AuthState, UserType } from './auth.types';
+import type { AuthState } from './auth.types';
+import type { UserTypeOption } from '../screens/UserTypeScreen/types';
 
 const initialState: AuthState = {
-  isAuthenticated: false,
+  phoneNumber: undefined,
+  isOtpVerified: undefined,
   userType: undefined,
   accessToken: undefined,
   refreshToken: undefined,
-  phoneNumber: undefined,
-  isOtpVerified: false,
 };
 
 export const authSlice = createSlice({
@@ -21,7 +21,7 @@ export const authSlice = createSlice({
     setOtpVerified(state, action: PayloadAction<boolean>) {
       state.isOtpVerified = action.payload;
     },
-    setUserType(state, action: PayloadAction<UserType>) {
+    setUserType(state, action: PayloadAction<UserTypeOption>) {
       state.userType = action.payload;
     },
     setTokens(
@@ -30,23 +30,33 @@ export const authSlice = createSlice({
     ) {
       state.accessToken = action.payload.accessToken;
       state.refreshToken = action.payload.refreshToken;
-      state.isAuthenticated = true;
     },
-    setAccessToken(state, action: PayloadAction<string>) {
-      state.accessToken = action.payload;
+    removePhoneNumber(state) {
+      state.phoneNumber = undefined;
     },
-    logout(state) {
-      state.isAuthenticated = false;
+    removeOtpVerified(state) {
+      state.isOtpVerified = undefined;
+    },
+    removeUserType(state) {
+      state.userType = undefined;
+    },
+    removeTokens(state) {
+      state.accessToken = undefined;
+      state.refreshToken = undefined;
+    },
+    resetAuth(state) {
+      state.phoneNumber = undefined;
+      state.isOtpVerified = undefined;
       state.userType = undefined;
       state.accessToken = undefined;
       state.refreshToken = undefined;
-      state.phoneNumber = undefined;
-      state.isOtpVerified = false;
     },
-    resetAuthFlow(state) {
+    logout(state) {
       state.phoneNumber = undefined;
-      state.isOtpVerified = false;
+      state.isOtpVerified = undefined;
       state.userType = undefined;
+      state.accessToken = undefined;
+      state.refreshToken = undefined;
     },
   },
 });
@@ -56,10 +66,12 @@ export const {
   setOtpVerified,
   setUserType,
   setTokens,
-  setAccessToken,
+  removePhoneNumber,
+  removeOtpVerified,
+  removeUserType,
+  removeTokens,
+  resetAuth,
   logout,
-  resetAuthFlow,
 } = authSlice.actions;
 
 export default authSlice.reducer;
-

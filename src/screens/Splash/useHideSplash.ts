@@ -16,7 +16,9 @@ export const useHideSplash = (props: UseHideSplashProps) => {
   // #endregion
 
   // #region Redux
-  const { user: stateUser } = useAppSelector(state => state.user);
+  const accessToken = useAppSelector(state => state.auth.accessToken);
+  const userType = useAppSelector(state => state.auth.userType);
+  const isAuthenticated = !!accessToken;
   // #endregion
 
   // #region State
@@ -26,8 +28,26 @@ export const useHideSplash = (props: UseHideSplashProps) => {
 
   const openNextScreen = React.useCallback(() => {
     console.info(getLogMessage('openNextScreen'));
-    navigation.replace(stateUser ? 'home' : 'login');
-  }, [navigation, stateUser]);
+    
+    // Business owners and drivers must be authenticated to access their stacks
+    if (userType === 'driver' || userType === 'business_owner') {
+      if (isAuthenticated) {
+        // Authenticated driver/business owner - go to their respective stack
+        if (userType === 'driver') {
+          navigation.replace('driverStack');
+        } else {
+          navigation.replace('businessStack');
+        }
+      } else {
+        // Not authenticated driver/business owner - must login first
+        navigation.replace('authStack');
+      }
+    } else {
+      // Customer or no user type - always go to home
+      // (Customers can browse but need to login to make orders)
+      navigation.replace('customerStack');
+    }
+  }, [navigation, isAuthenticated, userType]);
 
   const hideSplash = React.useCallback(async () => {
     console.info(getLogMessage('hideSplash'));

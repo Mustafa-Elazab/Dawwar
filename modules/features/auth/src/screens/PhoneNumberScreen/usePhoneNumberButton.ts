@@ -34,7 +34,7 @@ export default function usePhoneNumberButton() {
         ? formValues.phoneNumber
         : `0${formValues.phoneNumber}`;
 
-      sendOtpMutation.mutate({ phoneNumber });
+      sendOtpMutation.mutate({ body: { phoneNumber: phoneNumber } });
     },
     [sendOtpMutation],
   );

@@ -1,12 +1,15 @@
 import { useAppDispatch, useAppSelector } from '@modules/store';
 import { TranslationNamespaces } from '@modules/localization';
+import { Toast } from 'toastify-react-native';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
-import { setTokens } from '../../store';
-import { setUser } from '@modules/features-profile';
+import { setTokens, setUserType } from '../../store';
 import { useRegisterApi } from '../../api';
-import { setTokens as setTokensStorage } from '../../storage';
+import { setTokensStorage } from '../../storage';
 import type { FormValues } from './types';
+import { reset } from '@modules/navigation';
+import { setUser } from '@modules/features-profile';
+import { saveUserData } from '@modules/utils';
 
 const getLogMessage = (message: string) =>
   `## RegisterScreen::useRegisterButton:: ${message}`;
@@ -20,21 +23,58 @@ export default function useRegisterButton() {
   const registerMutation = useRegisterApi({
     onSuccess: async data => {
       console.info(getLogMessage('Registration successful'), data);
-      
-      // Store tokens securely
-      await setTokensStorage(data.accessToken, data.refreshToken);
-      
-      // Update Redux state
-      dispatch(setTokens({
-        accessToken: data.accessToken,
-        refreshToken: data.refreshToken,
-      }));
-      dispatch(setUser(data.user));
-      
-      // Navigation will be handled by RootNavigator based on auth state
+
+      try {
+        // Store tokens securely
+        await setTokensStorage(data.accessToken, data.refreshToken);
+
+        // Update Redux state
+        dispatch(setTokens({
+          accessToken: data.accessToken,
+          refreshToken: data.refreshToken,
+        }));
+        
+        // Save userType to auth store (ensure it persists)
+        if (data.user.userType) {
+          dispatch(setUserType(data.user.userType));
+        }
+        
+        // Save user data to Redux and localStorage
+        dispatch(setUser(data.user));
+        saveUserData(data.user);
+
+        // Show success toast
+        Toast.show({
+          type: 'success',
+          text1: translate('registrationSuccessful'),
+          text2: translate('welcomeMessage'),
+        });
+
+        // Wait a bit for Redux state to update and RootStack to re-render
+        // Then navigate to the appropriate screen based on user type
+        setTimeout(() => {
+          if (userType === 'customer') {
+            reset('customerStack');
+          } else {
+            reset('home');
+          }
+        }, 500);
+      } catch (error) {
+        console.error(getLogMessage('Error during registration completion'), error);
+        Toast.show({
+          type: 'error',
+          text1: translate('error'),
+          text2: translate('registrationError'),
+        });
+      }
     },
     onError: error => {
       console.error(getLogMessage('Error registering'), error);
+      Toast.show({
+        type: 'error',
+        text1: translate('registrationFailed'),
+        text2: error?.errorMessage || translate('registrationError'),
+      });
     },
   });
 
@@ -43,16 +83,23 @@ export default function useRegisterButton() {
       console.info(getLogMessage('onRegisterPress'), formValues);
       if (!phoneNumber || !userType) {
         console.error(getLogMessage('Phone number or user type missing'));
+        Toast.show({
+          type: 'error',
+          text1: translate('error'),
+          text2: translate('phoneNumberOrUserTypeMissing'),
+        });
         return;
       }
 
       registerMutation.mutate({
-        phoneNumber,
-        userType,
-        ...formValues,
+        body: {
+          phoneNumber,
+          userType,
+          ...formValues,
+        },
       });
     },
-    [phoneNumber, userType, registerMutation],
+    [phoneNumber, userType, registerMutation, translate],
   );
 
   return {

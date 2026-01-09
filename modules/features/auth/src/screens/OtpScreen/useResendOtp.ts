@@ -34,7 +34,7 @@ export default function useResendOtp() {
     }
 
     console.info(getLogMessage('Resending OTP'));
-    sendOtpMutation.mutate({ phoneNumber });
+    sendOtpMutation.mutate({ body: { phoneNumber: phoneNumber } });
   }, [phoneNumber, resendCooldown, sendOtpMutation]);
 
   return {
@@ -44,4 +44,5 @@ export default function useResendOtp() {
     canResend: resendCooldown === 0 && !sendOtpMutation.isPending,
   };
 }
+
 

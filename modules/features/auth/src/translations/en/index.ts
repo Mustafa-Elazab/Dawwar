@@ -64,4 +64,16 @@ export default {
   taxId: 'Tax ID',
   taxIdPlaceholder: 'Enter your tax ID',
   taxIdRequired: 'Tax ID is required',
+  // Toast Messages
+  otpVerified: 'OTP Verified',
+  otpVerifiedSuccess: 'Your phone number has been verified successfully',
+  otpVerificationFailed: 'OTP Verification Failed',
+  otpVerificationError: 'An error occurred while verifying OTP',
+  registrationSuccessful: 'Registration Successful',
+  welcomeMessage: 'Welcome! You have been registered successfully',
+  registrationFailed: 'Registration Failed',
+  registrationError: 'An error occurred during registration',
+  phoneNumberNotFound: 'Phone number not found',
+  phoneNumberOrUserTypeMissing: 'Phone number or user type is missing',
+  error: 'Error',
 };

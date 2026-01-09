@@ -1,4 +1,4 @@
-import { Button, Text } from '@eslam-elmeniawy/react-native-common-components';
+import { Button, Text } from 'react-native-paper';
 import { Screen, ScrollContainer } from '@modules/components';
 import { TranslationNamespaces } from '@modules/localization';
 import { version } from '@packageJson';
@@ -29,10 +29,9 @@ export default React.memo((props: DebugMenuStackScreenProps<'debugMenu'>) => {
         style={styles.scrollView}
         contentContainerStyle={styles.scrollViewContent}
       >
-        <Button
-          text={translate('networkLogs')}
-          onPress={onNetworkLogsPressed}
-        />
+        <Button mode="contained" onPress={onNetworkLogsPressed}>
+          {translate('networkLogs')}
+        </Button>
         <Text>{`${translate('appVersion')}: ${version}`}</Text>
         <Text>{`${translate('environment')}: ${Config.ENV_NAME}`}</Text>
       </ScrollContainer>

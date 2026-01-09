@@ -1,4 +1,4 @@
-import { FlatList } from '@eslam-elmeniawy/react-native-common-components';
+import { FlatList } from 'react-native';
 import { ListEmptyComponent, ListLoadingMore } from '@modules/components';
 import { TranslationNamespaces } from '@modules/localization';
 import { useFocusNotifyOnChangeProps } from '@modules/utils';

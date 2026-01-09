@@ -1,4 +1,4 @@
-import { Text } from '@eslam-elmeniawy/react-native-common-components';
+import { Text } from 'react-native-paper';
 import { useAppTheme } from '@modules/theme';
 import * as React from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -49,7 +49,7 @@ export default React.memo((props: ToastConfigParams) => {
       {Boolean(icon) && icon}
       <View style={styles.textContainer}>
         {Boolean(text1) && (
-          <Text type="bold" style={{ color: getTextColor() }}>
+          <Text variant="titleMedium" style={{ color: getTextColor() }}>
             {text1}
           </Text>
         )}

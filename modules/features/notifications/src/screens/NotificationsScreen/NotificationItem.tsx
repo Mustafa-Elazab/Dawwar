@@ -1,4 +1,4 @@
-import { Text } from '@eslam-elmeniawy/react-native-common-components';
+import { Text } from 'react-native-paper';
 import { processNotification } from '@modules/utils';
 import * as React from 'react';
 import { View } from 'react-native';

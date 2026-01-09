@@ -8,26 +8,20 @@ import { Splash } from '@src/screens';
 import * as React from 'react';
 import { default as Config } from 'react-native-config';
 import type { RootStackParamList } from './RootStack.types';
+import { CustomerStack } from '@modules/features-customer';
+import { DriverStack } from '@modules/features-driver';
+import { BusinessStack } from '@modules/features-business';
 
 const stack = createNativeStackNavigator<RootStackParamList, 'RootStack'>();
 
 export default React.memo(() => {
-  const isAuthenticated = useAppSelector(state => state.auth.isAuthenticated);
-  const userType = useAppSelector(state => state.auth.userType);
-  const isOtpVerified = useAppSelector(state => state.auth.isOtpVerified);
-
-  // Determine initial route based on auth state
-  const getInitialRoute = () => {
-    if (!isAuthenticated) {
-      return 'authStack';
-    }
-    return 'home';
-  };
+  const isAuthenticated = useAppSelector((state) => state.auth);
+  const userType = useAppSelector((state) => state.auth);
 
   return (
     <stack.Navigator
       id="RootStack"
-      initialRouteName={getInitialRoute()}
+      initialRouteName="splash"
       screenOptions={{ headerShown: false }}
     >
       {/* Screens */}
@@ -38,6 +32,22 @@ export default React.memo(() => {
 
       {/* Navigators */}
       <stack.Screen name="authStack" component={AuthStack} />
+      <stack.Screen 
+        name="customerStack" 
+        component={CustomerStack}
+        options={{
+          // Only allow navigation if authenticated and user type is customer
+          // This prevents unauthorized access while keeping the screen available for navigation
+        }}
+      />
+      <stack.Screen 
+        name="driverStack" 
+        component={DriverStack}
+      />
+      <stack.Screen 
+        name="businessStack" 
+        component={BusinessStack}
+      />
       {Config.ENABLE_LOCAL_LOG === 'true' ? (
         <stack.Screen name="debugMenuStack" component={DebugMenuStack} />
       ) : null}

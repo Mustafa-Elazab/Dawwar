@@ -1,4 +1,4 @@
-import { ResponsiveDimensions } from '@eslam-elmeniawy/react-native-common-components';
+import { ResponsiveDimensions } from '@modules/utils';
 import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({

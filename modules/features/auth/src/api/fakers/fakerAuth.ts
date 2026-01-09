@@ -79,25 +79,46 @@ const fakerAuth = {
   },
   register: (request: ApiRequest<RegisterBody>): Promise<RegisterResponse> => {
     console.info(getLogMessage('register'), request);
+    console.info(getLogMessage('register body'), request.body);
 
-    return new Promise(async res => {
-      const user = await fakerUser.getUserDetails();
-      setTimeout(
-        () => {
-          res({
-            user: {
-              ...user,
-              phone: request.body.phoneNumber,
-              name: request.body.name,
-              email: request.body.email,
-              userType: request.body.userType,
+    return new Promise(async (res, rej) => {
+      try {
+        // Validate required fields
+        if (!request.body.phoneNumber || !request.body.userType || !request.body.name) {
+          setTimeout(
+            () => {
+              rej(new Error('Missing required fields: phoneNumber, userType, or name'));
             },
-            accessToken: faker.internet.jwt(),
-            refreshToken: faker.internet.jwt(),
-          });
-        },
-        randomIntFromInterval(800, 2000),
-      );
+            randomIntFromInterval(300, 600),
+          );
+          return;
+        }
+
+        const user = await fakerUser.getUserDetails();
+        setTimeout(
+          () => {
+            res({
+              user: {
+                id: user.id || faker.number.int({ min: 1, max: 1000000 }),
+                phone: request.body.phoneNumber, // Map phoneNumber to phone to match User type
+                name: request.body.name,
+                email: request.body.email || user.email,
+                userType: request.body.userType,
+              },
+              accessToken: faker.internet.jwt(),
+              refreshToken: faker.internet.jwt(),
+            });
+          },
+          randomIntFromInterval(800, 2000),
+        );
+      } catch (error) {
+        setTimeout(
+          () => {
+            rej(error instanceof Error ? error : new Error(String(error)));
+          },
+          randomIntFromInterval(300, 600),
+        );
+      }
     });
   },
   refreshToken: (
